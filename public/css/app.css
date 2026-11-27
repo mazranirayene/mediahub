@@ -50,17 +50,11 @@ body {
     background-color: rgba(244, 147, 64, 0.15);
 }
 
-.navigation .navigation-bouton {
-    border: 1px solid var(--couleur-primaire);
+.navigation a.actif,
+.navigation a.actif:hover {
     background-color: var(--couleur-primaire);
     color: var(--couleur-fond);
     font-weight: 700;
-}
-
-.navigation .navigation-bouton:hover,
-.navigation .navigation-bouton.actif {
-    background-color: var(--couleur-secondaire);
-    color: var(--couleur-fond);
 }
 
 .navigation-deconnexion {

@@ -11,9 +11,12 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Cache::remember('categories.liste', 3600, function () {
-            return Categorie::withCount('publications')->get();
-        });
+        $categories = Categorie::hydrate(
+            Cache::remember('categories.liste', 3600, function () {
+                return Categorie::withCount('publications')->get()->toArray();
+            })
+        );
+
         return view('categories.index', compact('categories'));
     }
 
@@ -39,6 +42,7 @@ class CategoryController extends Controller
     public function update(UpdateCategorieRequest $request, Categorie $categorie)
     {
         $categorie->update($request->validated());
+        Cache::forget('categories.liste');
 
         return redirect()
             ->route('categories.index')
@@ -57,6 +61,7 @@ class CategoryController extends Controller
         }
 
         $categorie->delete();
+        Cache::forget('categories.liste');
 
         return redirect()
             ->route('categories.index')

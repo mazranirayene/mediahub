@@ -36,7 +36,7 @@ class PublicationPolicy
      */
     public function update(User $user, Publication $publication): bool
     {
-        return $user->getKey() === $publication->user_id || $user->role === 'admin';
+        return (int) $user->getKey() === (int) $publication->user_id || $user->role === 'admin';
     }
 
     /**

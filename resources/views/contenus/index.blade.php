@@ -5,9 +5,11 @@
 @section('contenu')
     <div class="contenus-entete">
         <h1>Contenus multimédias</h1>
-        <a class="categories-bouton categories-bouton-principal" href="{{ route('contenus.create') }}">
-            + Ajouter un contenu
-        </a>
+        @auth
+            <a class="categories-bouton categories-bouton-principal" href="{{ route('contenus.create') }}">
+                + Ajouter un contenu
+            </a>
+        @endauth
     </div>
 
     <div class="contenus-grille">
@@ -19,16 +21,22 @@
                     {{ $publication->created_at->format('d/m/Y') }}
                 </p>
 
-                <div class="contenus-actions">
-                    <a href="{{ route('contenus.edit', $publication) }}">Modifier</a>
+                @if (auth()->user()?->can('update', $publication) || auth()->user()?->can('delete', $publication))
+                    <div class="contenus-actions">
+                        @can('update', $publication)
+                            <a href="{{ route('contenus.edit', $publication) }}">Modifier</a>
+                        @endcan
 
-                    <form method="POST" action="{{ route('contenus.destroy', $publication) }}"
-                        onsubmit="return confirm('Supprimer la publication « {{ $publication->titre }} » ?');">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Supprimer</button>
-                    </form>
-                </div>
+                        @can('delete', $publication)
+                            <form method="POST" action="{{ route('contenus.destroy', $publication) }}"
+                                onsubmit="return confirm('Supprimer la publication « {{ $publication->titre }} » ?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        @endcan
+                    </div>
+                @endif
             </x-carte>
         @empty
             <p class="contenus-vide">Aucun contenu disponible pour le moment.</p>
